@@ -73,7 +73,8 @@ button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,san
     f.style.display='none';pendiente.style.display='none';viaje.style.display='block';
   }
   function mostrarPendiente() {
-    f.style.display='none';viaje.style.display='none';pendiente.style.display='block';
+    document.getElementById('audio').src=a;document.getElementById('bajar').href=a;
+    f.style.display='none';viaje.style.display='block';pendiente.style.display='block';
   }
   function error(msg) {err.textContent=msg;err.style.display='block';}
   function reponer(){btn.disabled=false;btn.textContent='Recibir mi audio gratis';}
