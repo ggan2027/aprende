@@ -8,7 +8,7 @@ audio{width:100%;margin:22px 0 10px}a{color:#C9A062}ul{padding-left:20px}li{marg
 .btn{display:inline-block;margin-top:6px;padding:12px 16px;border:1px solid #C9A062;border-radius:10px;text-decoration:none}
 form{margin:26px 0 8px;padding:22px 18px;background:#1E1913;border:1px solid #352C22;border-radius:14px}
 label.t{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
-input[type=text],input[type=email]{width:100%;box-sizing:border-box;padding:13px 14px;font:16px Inter,system-ui,sans-serif;color:#17140F;background:#F6EFE3;border:1px solid #C9A062;border-radius:10px}
+input[type=text],input[type=email],input[type=tel]{width:100%;box-sizing:border-box;padding:13px 14px;font:16px Inter,system-ui,sans-serif;color:#17140F;background:#F6EFE3;border:1px solid #C9A062;border-radius:10px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#CFC4B1;margin-top:16px}.check input{margin-top:3px;width:18px;height:18px;flex:none}
 button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,sans-serif;color:#14110D;background:#C9A062;border:0;border-radius:10px;cursor:pointer}button:disabled{opacity:.6}
 .err{display:none;margin-top:12px;color:#F2A38A;font-size:14px}.hp{position:absolute;left:-9999px}
@@ -16,20 +16,31 @@ button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,san
 <body><main>
 <div class="marca">BioAncestral Sound · Gabriela Gonzalo</div>
 <h1>Tu primer viaje de tambor</h1>
-<p>Casi 19 minutos: primero te explico cómo es el viaje, después suena mi tambor y, al final, la llamada de regreso.</p>
+<p style="font-size:19px">Una práctica guiada de casi 19 minutos con mi voz y mi tambor real. Te la envío al correo para que la escuches ahora o cuando la necesites.</p>
+<p style="color:#CFC4B1;font-size:15px">Primero te explico cómo es el viaje, después suena el tambor y, al final, la llamada de regreso.</p>
 
-<form id="registro" method="POST" action="https://bbf2f8a8.sibforms.com/serve/MUIFAFE9_OZT4oODW-KXJmHwhyj_2ZRGMoWlwj20vyx3deRXZbwTeOVoSxrHj4ezGyHx8BHK8tvsNYTHXxaxuwY30R3xwlyx9I_9zyxw23BkjM6tdGrMTVZqRnPrTC8kd1KTVGDHJ28YMY3Y2IPmnsNsEPYBedp1gnuHzhUsJIguuniRIWukJ_cKGWCq2wn_gm82kII9b9h_JZCD6g==" novalidate>
-  <p style="margin:0 0 4px"><b>Dime a dónde te lo mando y se desbloquea aquí mismo.</b></p>
-  <label class="t" for="n">Tu nombre</label><input id="n" type="text" name="FIRSTNAME" autocomplete="given-name" required>
+<form id="registro" data-live-ready="1" method="POST" action="https://bbf2f8a8.sibforms.com/serve/MUIFAFE9_OZT4oODW-KXJmHwhyj_2ZRGMoWlwj20vyx3deRXZbwTeOVoSxrHj4ezGyHx8BHK8tvsNYTHXxaxuwY30R3xwlyx9I_9zyxw23BkjM6tdGrMTVZqRnPrTC8kd1KTVGDHJ28YMY3Y2IPmnsNsEPYBedp1gnuHzhUsJIguuniRIWukJ_cKGWCq2wn_gm82kII9b9h_JZCD6g==" novalidate>
+  <p style="margin:0 0 4px"><b>Déjame tu correo para enviarte el viaje gratuito.</b></p>
+  <label class="t" for="n">Tu nombre <span style="font-weight:400">(opcional)</span></label><input id="n" type="text" name="FIRSTNAME" autocomplete="given-name">
   <label class="t" for="e">Tu correo</label><input id="e" type="email" name="EMAIL" autocomplete="email" required>
+  <label class="t" for="tel">Tu teléfono <span style="font-weight:400">(opcional, con prefijo, p. ej. +34 600 000 000)</span></label><input id="tel" type="tel" name="GGA_TELEFONO" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000">
+  <p style="margin:-2px 0 6px;font-size:.85em">Solo para avisarte si hay algún problema con la entrega. No te enviaremos SMS ni WhatsApp de marketing.</p>
   <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="new-password" aria-hidden="true">
-  <label class="check"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir por correo este viaje y contenido de Gabriela Gonzalo: viajes y sonidos nuevos, libros, clases y programas. Puedo darme de baja cuando quiera. Leí la <a href="/privacidad/" target="_blank">política de privacidad</a>.</span></label>
-  <button id="enviar" type="submit">Desbloquear mi viaje</button>
-  <div class="err" id="error"></div>
+  <label class="check"><input type="checkbox" name="GGA_RESET_ENTREGA" value="1" required><span>Solicito recibir por correo el audio gratuito Tu primer viaje de tambor y he leído la <a href="/privacidad/" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</span></label>
+  <fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-size:14px;font-weight:600;padding:0">¿Quieres recibir mis prácticas, novedades y próximos lanzamientos?</legend>
+  <label class="check" style="margin-top:8px"><input type="radio" name="GGA_RESET_MARKETING" value="1" required><span>Sí</span></label>
+  <label class="check" style="margin-top:8px"><input type="radio" name="GGA_RESET_MARKETING" value="0"><span>No</span></label>
+  <p style="margin:6px 0 0;font-size:13px;color:#CFC4B1">El audio te llega igual con cualquiera de las dos respuestas. Puedes darte de baja cuando quieras.</p></fieldset>
+  <button id="enviar" type="submit">Recibir mi audio gratis</button>
+  <div class="err" id="error" role="alert"></div>
 </form>
 
-<section id="viaje">
-<p class="ok">Listo. Te he mandado un correo para confirmar tu dirección; el viaje ya lo tienes aquí.</p>
+<section id="pendiente" style="display:none" aria-live="polite">
+<p class="ok">Solicitud enviada. Si el correo está bien escrito, en unos minutos te llegará un mensaje con el audio. Si no lo ves, revisa Promociones o correo no deseado. Recibirás el audio aunque no hayas marcado la casilla de novedades. Si no llega, escribe a <a href="mailto:hola@gabrielancestral.com">hola@gabrielancestral.com</a>.</p>
+<p><button id="volver" type="button">Corregir mi correo</button></p>
+</section>
+<section id="viaje" aria-live="polite">
+<p class="ok">Aquí tienes el viaje gratuito de tambor. Puedes escucharlo o descargarlo sin volver a completar el formulario.</p>
 <audio id="audio" controls preload="none"></audio>
 <p><a class="btn" id="bajar" download>Descargar el MP3 (27 MB)</a></p>
 </section>
@@ -43,22 +54,73 @@ button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,san
 <p class="pie">Tambor real grabado por Gabriela Gonzalo. Esto es una práctica, no un tratamiento, y no sustituye a tu médico ni a tu terapeuta. · <a href="/privacidad/">Privacidad</a></p>
 </main>
 <script>
-var K='gga-tambor-ok',f=document.getElementById('registro'),err=document.getElementById('error'),btn=document.getElementById('enviar');
-function abrir(){var a='tu-primer-viaje-de-tambor.mp3';document.getElementById('audio').src=a;document.getElementById('bajar').href=a;
-  f.style.display='none';document.getElementById('viaje').style.display='block';try{localStorage.setItem(K,'1')}catch(e){}}
-var ya=false;try{ya=localStorage.getItem(K)==='1'||new URLSearchParams(location.search).get('ok')==='1'}catch(e){}
-if(ya)abrir();
-f.addEventListener('submit',async function(e){
-  e.preventDefault();err.style.display='none';var msg='';
-  if(!f.FIRSTNAME.value.trim())msg='Falta tu nombre.';
-  else if(!/^\S+@\S+\.\S+$/.test(f.EMAIL.value.trim()))msg='Revisa el correo.';
-  else if(!f.OPT_IN.checked)msg='Marca la casilla para poder mandártelo.';
-  if(msg){err.textContent=msg;err.style.display='block';return;}
-  // el campo trampa lo rellena el autocompletado de Chrome: no se usa para bloquear aquí; a Brevo siempre va vacío
-  btn.disabled=true;btn.textContent='Desbloqueando…';
-  var d=new URLSearchParams();d.set('FIRSTNAME',f.FIRSTNAME.value.trim());d.set('EMAIL',f.EMAIL.value.trim());d.set('OPT_IN','1');d.set('email_address_check','');d.set('locale','es');
-  try{await fetch(f.action,{method:'POST',mode:'no-cors',body:d});abrir();}
-  catch(x){btn.disabled=false;btn.textContent='Desbloquear mi viaje';err.textContent='No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.';err.style.display='block';}
-});
+/*
+ * CANDIDATO PRIVADO. No desplegar ni cambiar data-live-ready a 1
+ * hasta que Brevo haya declarado y probado todos los campos indicados.
+ * Un POST no-cors no confirma recepción ni aceptación del formulario.
+ * El MP3 es público desde antes: ?ok=1 es un destino, no un control de acceso.
+ */
+(function () {
+  'use strict';
+  const f=document.getElementById('registro'),err=document.getElementById('error'),btn=document.getElementById('enviar');
+  const pendiente=document.getElementById('pendiente'),viaje=document.getElementById('viaje');
+  const q=new URLSearchParams(location.search);
+  const a='tu-primer-viaje-de-tambor.mp3';
+  const resetSource = q.get('utm_source')==='instagram' && q.get('utm_medium')==='dm' && q.get('utm_campaign')==='cmp002_reset' && q.get('utm_content')==='keyword_reset';
+  function mostrarAudio() {
+    document.getElementById('audio').src=a;
+    document.getElementById('bajar').href=a;
+    f.style.display='none';pendiente.style.display='none';viaje.style.display='block';
+  }
+  function mostrarPendiente() {
+    f.style.display='none';viaje.style.display='none';pendiente.style.display='block';
+  }
+  function error(msg) {err.textContent=msg;err.style.display='block';}
+  function reponer(){btn.disabled=false;btn.textContent='Recibir mi audio gratis';}
+  // DOI redirect already uses ?ok=1 and D0 new link uses ?audio=1.
+  // Never claim confirmation based only on the URL.
+  if(q.get('ok')==='1' || q.get('audio')==='1') mostrarAudio();
+  document.getElementById('volver').addEventListener('click',function(){
+    pendiente.style.display='none';f.style.display='block';reponer();
+  });
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(btn.disabled) return;
+    err.style.display='none';
+    const name=f.elements.namedItem('FIRSTNAME').value.trim();
+    const email=f.elements.namedItem('EMAIL').value.trim();
+    const entrega=f.elements.namedItem('GGA_RESET_ENTREGA').checked;
+    const mk=f.querySelector('input[name=GGA_RESET_MARKETING]:checked');
+    const marketing=!!mk&&mk.value==='1';
+    if(!/^\S+@\S+\.\S+$/.test(email)) return error('Revisa el correo.');
+    if(!entrega) return error('Marca la casilla para solicitar tu audio.');
+    if(!mk) return error('Responde Sí o No a la pregunta sobre novedades.');
+    const tel=f.elements.namedItem('GGA_TELEFONO').value.replace(/[\s().-]/g,'');
+    if(tel && !/^\+[1-9]\d{6,14}$/.test(tel)) return error('Escribe el teléfono con su prefijo, por ejemplo +34600000000, o déjalo vacío.');
+    // Preserve form DOI only after OPT_IN semantics are checked and backend fields declared.
+    // The existing checkbox was bundled; OPT_IN may not represent marketing consent after remapping.
+    if(f.dataset.liveReady!=='1') return error('Esta versión está en revisión y todavía no envía datos.');
+    btn.disabled=true;btn.textContent='Enviando solicitud…';
+    const d=new URLSearchParams();
+    if(name)d.set('FIRSTNAME',name);d.set('EMAIL',email);
+    d.set('OPT_IN','1');
+    d.set('GGA_RESET_ENTREGA','1');
+    d.set('GGA_RESET_MARKETING',marketing?'1':'0');
+    d.set('GGA_RESET_CONSENT_TEXT','RESET_REGALO_V2_20261223');
+    d.set('GGA_RESET_CONSENT_TS',new Date().toISOString());
+    d.set('GGA_CAMPAIGN', resetSource?'CMP-002':'');
+    d.set('GGA_SOURCE',resetSource?'instagram':'');
+    d.set('GGA_KEYWORD',resetSource?'RESET':'');
+    d.set('GGA_ASSET','viaje_tambor');
+    if(tel) d.set('GGA_TELEFONO',tel);
+    if(resetSource){for(const k of ['utm_source','utm_medium','utm_campaign','utm_content'])d.set(k,q.get(k));}
+    d.set('email_address_check','');d.set('locale','es');
+    try{
+      await fetch(f.action,{method:'POST',mode:'no-cors',body:d});
+      // This only means request dispatched, not stored. Do not unlock here or assert delivered.
+      mostrarPendiente();
+    }catch(x){reponer();error('No se pudo enviar la solicitud. Revisa tu conexión y vuelve a intentarlo.');}
+  });
+})();
 </script>
 </body></html>
