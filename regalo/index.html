@@ -66,7 +66,10 @@ button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,san
   const pendiente=document.getElementById('pendiente'),viaje=document.getElementById('viaje');
   const q=new URLSearchParams(location.search);
   const a='tu-primer-viaje-de-tambor.mp3';
-  const resetSource = q.get('utm_source')==='instagram' && q.get('utm_medium')==='dm' && q.get('utm_campaign')==='cmp002_reset' && q.get('utm_content')==='keyword_reset';
+  // Entradas de CMP-002: exigen los cuatro UTM exactos. La palabra RESET solo existe en el mensaje directo.
+  const ORIGENES={'dm/keyword_reset':'RESET','organic_story/regalo_tambor':'','bio/regalo_tambor':''};
+  const origen=q.get('utm_medium')+'/'+q.get('utm_content');
+  const resetSource=q.get('utm_source')==='instagram' && q.get('utm_campaign')==='cmp002_reset' && Object.prototype.hasOwnProperty.call(ORIGENES,origen);
   function mostrarAudio() {
     document.getElementById('audio').src=a;
     document.getElementById('bajar').href=a;
@@ -109,9 +112,12 @@ button{margin-top:18px;width:100%;padding:15px;font:600 16px Inter,system-ui,san
     d.set('GGA_RESET_MARKETING',marketing?'1':'0');
     d.set('GGA_RESET_CONSENT_TEXT','RESET_REGALO_V2_20261223');
     d.set('GGA_RESET_CONSENT_TS',new Date().toISOString());
-    d.set('GGA_CAMPAIGN', resetSource?'CMP-002':'');
-    d.set('GGA_SOURCE',resetSource?'instagram':'');
-    d.set('GGA_KEYWORD',resetSource?'RESET':'');
+    // GGA_RESET_ORIGEN es el campo declarado en Brevo. Sin origen conocido no se envía, para no borrar uno anterior.
+    if(resetSource){
+      d.set('GGA_RESET_ORIGEN','CMP-002/instagram/'+origen);
+      d.set('GGA_CAMPAIGN','CMP-002');d.set('GGA_SOURCE','instagram');
+      if(ORIGENES[origen])d.set('GGA_KEYWORD',ORIGENES[origen]);
+    }
     d.set('GGA_ASSET','viaje_tambor');
     if(tel) d.set('GGA_TELEFONO',tel);
     if(resetSource){for(const k of ['utm_source','utm_medium','utm_campaign','utm_content'])d.set(k,q.get(k));}
